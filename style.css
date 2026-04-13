@@ -1,0 +1,1814 @@
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+
+
+
+/* ========================================
+   CSS VARIABLES - STYLE GUIDE PALETTE
+   Sage, Olive-gray, Cream, Charcoal, Clay
+   Easy maintenance: change here, changes everywhere
+======================================== */
+:root {
+    --sage: #6E7F73;
+    --olive-gray: #4F5F55;
+    --cream: #F6F1E7;
+    --charcoal: #1E1E1E;
+    --clay: #C47A5A;
+
+    /* Style guide fonts */
+    --fonte-titulo: 'Fraunces', serif;
+    --fonte-corpo: 'Inter', sans-serif;
+}
+
+
+/* ========================================
+   RESET AND BASE STYLES
+   - Sets default font, background color, etc.
+   - scroll-behavior: smooth for smooth navigation
+======================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte-corpo);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--charcoal);
+    background-color: var(--cream);
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ========================================
+   TYPOGRAPHY
+   - Headings use Fraunces (serif)
+   - Body uses Inter (sans-serif)
+   - Sizes from the style guide
+======================================== */
+h1, h2, h3, h4 {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--charcoal);
+}
+
+/* H1: 48px on desktop, smaller on mobile */
+h1 {
+    font-size: clamp(1.75rem, 5vw, 3rem);
+}
+
+/* H2: 32px on desktop */
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+/* H3: 22px on desktop */
+h3 {
+    font-size: clamp(1.1rem, 3vw, 1.375rem);
+}
+
+p {
+    font-size: 1rem;
+    color: var(--charcoal);
+    margin-bottom: 0.75rem;
+}
+
+
+/* ========================================
+   NAVIGATION (Navbar)
+   - Cream background with slight transparency
+   - Logo in sage
+   - Sticky at the top
+======================================== */
+.navbar {
+    background-color: rgba(246, 241, 231, 0.95);
+    backdrop-filter: blur(8px);
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(79, 95, 85, 0.15);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Subtle shadow on scroll */
+.navbar.scrolled {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    font-family: var(--fonte-titulo);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--sage) !important;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand:hover {
+    color: var(--olive-gray) !important;
+}
+
+/* Navigation links */
+.nav-link {
+    font-family: var(--fonte-corpo);
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--charcoal) !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--sage) !important;
+}
+
+/* Hamburger button style */
+.navbar-toggler {
+    border: 1px solid var(--sage);
+    padding: 0.4rem 0.6rem;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(110, 127, 115, 0.3);
+}
+
+
+/* ========================================
+   CUSTOM BUTTONS
+   - Primary: sage background, cream text
+   - Secondary: sage border, sage text
+   - CTA Clay: clay background (for important actions)
+======================================== */
+
+/* Primary button - Sage (green) */
+.btn-primary-custom {
+    background-color: var(--sage);
+    color: var(--cream);
+    border: 2px solid var(--sage);
+    font-family: var(--fonte-corpo);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover,
+.btn-primary-custom:focus {
+    background-color: var(--olive-gray);
+    border-color: var(--olive-gray);
+    color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(110, 127, 115, 0.3);
+}
+
+/* Secondary button - Sage border */
+.btn-secondary-custom {
+    background-color: var(--cream);
+    color: var(--olive-gray);
+    border: 2px solid var(--olive-gray);
+    font-family: var(--fonte-corpo);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary-custom:hover,
+.btn-secondary-custom:focus {
+    background-color: var(--olive-gray);
+    color: var(--cream);
+    transform: translateY(-2px);
+}
+
+/* CTA button - Clay (terracotta) */
+.btn-cta-clay {
+    background-color: var(--clay);
+    color: var(--cream);
+    border: 2px solid var(--clay);
+    font-family: var(--fonte-corpo);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-cta-clay:hover,
+.btn-cta-clay:focus {
+    background-color: #a8604a;
+    border-color: #a8604a;
+    color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(196, 122, 90, 0.3);
+}
+
+
+/* ========================================
+   HERO SECTION
+   - CSS Grid: overlay on desktop, two-column on tablet
+   - Desktop: image full-width, text overlay, buttons below
+   - Tablet: text+buttons left (35%), image right (65%)
+======================================== */
+.hero-wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+}
+
+.hero-section {
+    grid-column: 1;
+    grid-row: 1;
+    background-color: var(--olive-gray);
+    min-height: 60vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-picture {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.hero-info {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 2;
+    background: rgba(30, 30, 30, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.hero-titulo {
+    color: var(--cream);
+    margin-bottom: 1rem;
+}
+
+.hero-subtitulo {
+    color: rgba(246, 241, 231, 0.9);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    margin-bottom: 1.5rem;
+    max-width: 500px;
+}
+
+
+/* ========================================
+   ACTION BAR
+   - Desktop: full-width buttons below hero
+   - Tablet: vertical stack in left column
+======================================== */
+.hero-action-bar {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    width: 100%;
+}
+
+.hero-action-btn {
+    flex: 1;
+    text-align: center;
+    padding: 1rem;
+    font-family: var(--fonte-corpo);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--cream);
+    background-color: var(--sage);
+    border: 1px solid rgba(246, 241, 231, 0.15);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.hero-action-btn:hover,
+.hero-action-btn:focus {
+    background-color: var(--olive-gray);
+    color: var(--cream);
+}
+
+
+/* ========================================
+   ENTRANCE ANIMATIONS
+   - Elements appear with pure CSS animation
+   - No JS: uses @keyframes on page load
+======================================== */
+.animate-fadeup {
+    animation: fadeUp 0.6s ease both;
+}
+
+.delay-1 {
+    animation-delay: 0.15s;
+}
+
+.delay-2 {
+    animation-delay: 0.3s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   HIGHLIGHTS SECTION
+   - Cards with large icon + text
+   - Hover: slight elevation
+======================================== */
+.secao-destaques {
+    padding: 3rem 0;
+    background-color: var(--cream);
+}
+
+.card-destaque {
+    background: white;
+    border: 1px solid rgba(79, 95, 85, 0.12);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.card-destaque:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Large icon inside the card */
+.card-destaque i {
+    font-size: 2rem;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.card-destaque h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-destaque p {
+    font-size: 0.9rem;
+    color: var(--olive-gray);
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   FEATURED DISHES SECTION
+   - Dish cards with image + name + price
+   - Responsive grid: 2 columns mobile, 4 desktop
+======================================== */
+.secao-pratos {
+    padding: 3rem 0;
+    background-color: white;
+}
+
+.card-prato {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(79, 95, 85, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.card-prato:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Dish image container */
+.card-prato-img {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+/* Smooth zoom on image hover */
+.card-prato-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card-prato:hover .card-prato-img img {
+    transform: scale(1.05);
+}
+
+.card-prato-info {
+    padding: 0.75rem;
+}
+
+.card-prato-info h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Highlighted price */
+.preco {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    color: var(--sage);
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   SECTION TITLES
+   - Default style for each section's h2
+======================================== */
+.titulo-secao {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+/* Decorative line below the title */
+.titulo-secao::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--clay);
+    margin: 0.75rem auto 0;
+    border-radius: 2px;
+}
+
+.subtitulo-secao {
+    text-align: center;
+    color: var(--olive-gray);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+
+/* ========================================
+   MENU SECTION (Tabs)
+   - Custom tabs matching the Figma design
+   - Menu item cards
+======================================== */
+.secao-menu {
+    padding: 3rem 0;
+    background-color: var(--cream);
+}
+
+/* Custom tabs */
+.nav-tabs-custom {
+    display: flex;
+    gap: 0.5rem;
+    border: none;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.nav-tabs-custom .nav-item {
+    flex: 1;
+}
+
+.nav-tabs-custom .nav-tab-btn {
+    width: 100%;
+}
+
+.nav-tab-btn {
+    font-family: var(--fonte-corpo);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.25rem;
+    border: 2px solid var(--sage);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sage);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Active tab */
+.nav-tab-btn.active,
+.nav-tab-btn:hover {
+    background-color: var(--sage);
+    color: var(--cream);
+}
+
+/* Layout: filter sidebar + cards area */
+.menu-layout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+/* Dietary filters sidebar */
+.menu-filtros {
+    flex-shrink: 0;
+    width: 180px;
+    background: white;
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid rgba(79, 95, 85, 0.1);
+    position: sticky;
+    top: 100px;
+}
+
+.filtros-titulo {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+}
+
+.filtro-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(79, 95, 85, 0.06);
+}
+
+.filtro-item:last-child {
+    border-bottom: none;
+}
+
+.filtro-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--charcoal);
+}
+
+/* Custom toggle switch */
+.filtro-toggle {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin: 0;
+}
+
+.filtro-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.filtro-slider {
+    position: absolute;
+    inset: 0;
+    background-color: #ccc;
+    border-radius: 24px;
+    transition: background-color 0.3s ease;
+}
+
+.filtro-slider::before {
+    content: '';
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.filtro-toggle input:checked + .filtro-slider {
+    background-color: var(--clay);
+}
+
+.filtro-toggle input:checked + .filtro-slider::before {
+    transform: translateX(20px);
+}
+
+.filtro-toggle input:focus-visible + .filtro-slider {
+    box-shadow: 0 0 0 3px rgba(196, 122, 90, 0.3);
+}
+
+/* Scrollable menu area */
+.menu-scroll-area {
+    flex: 1;
+    min-width: 0;
+    max-height: 620px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+/* Custom scrollbar */
+.menu-scroll-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.menu-scroll-area::-webkit-scrollbar-track {
+    background: rgba(79, 95, 85, 0.06);
+    border-radius: 3px;
+}
+
+.menu-scroll-area::-webkit-scrollbar-thumb {
+    background-color: var(--sage);
+    border-radius: 3px;
+}
+
+/* Filtered card (hidden) */
+.card-menu-item.filtrado {
+    display: none !important;
+}
+
+/* Menu item card */
+.card-menu-item {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(79, 95, 85, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.card-menu-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.card-menu-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card-menu-item:hover img {
+    transform: scale(1.05);
+}
+
+.card-menu-item h4 {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem 0;
+    margin-bottom: 0.15rem;
+}
+
+.card-menu-item .preco {
+    font-size: 0.9rem;
+    padding: 0 0.75rem 0.5rem;
+}
+
+
+/* ========================================
+   CATERING SECTION
+   - White background
+   - Info cards, packages, reviews
+   - Form with cream background
+======================================== */
+.secao-catering {
+    padding: 0 0 3rem;
+    background-color: white;
+}
+
+/* Full-width banner with background image */
+.catering-banner {
+    background-image: url('images/catering-chef.jpg');
+    background-color: var(--olive-gray);
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+}
+
+.catering-banner-overlay {
+    background: rgba(30, 30, 30, 0.5);
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.catering-banner-titulo {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+}
+
+.catering-banner-sub {
+    color: rgba(246, 241, 231, 0.85);
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    margin-bottom: 1.5rem;
+}
+
+/* Info cards (capacity, lead time, etc.) */
+.card-info-catering {
+    background-color: var(--cream);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+.card-info-catering:hover {
+    transform: translateY(-3px);
+}
+
+.card-info-catering i {
+    font-size: 2rem;
+    color: var(--sage);
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.card-info-catering h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.card-info-catering p {
+    font-size: 0.9rem;
+    color: var(--olive-gray);
+    margin-bottom: 0;
+}
+
+/* Catering package cards */
+.card-pacote {
+    background: var(--cream);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.card-pacote:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-pacote-img {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+}
+
+.card-pacote-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.card-pacote:hover .card-pacote-img img {
+    transform: scale(1.05);
+}
+
+.card-pacote-info {
+    padding: 1rem;
+}
+
+.card-pacote-info h4 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.card-pacote-info p {
+    font-size: 0.85rem;
+    color: var(--olive-gray);
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   REVIEWS / RATINGS
+   - Card with avatar, name, stars, and text
+======================================== */
+.card-review {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid rgba(79, 95, 85, 0.08);
+}
+
+/* Circular avatar with name initial */
+.review-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--sage);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* Golden stars */
+.estrelas {
+    color: #D4A017;
+    font-size: 0.85rem;
+}
+
+.card-review p {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--olive-gray);
+    margin-bottom: 0;
+}
+
+/* Reviews carousel - 2 cards per slide */
+.review-slide-duo {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0 3.5rem 2.5rem;
+}
+
+.review-slide-duo .card-review {
+    flex: 1;
+}
+
+.reviews-indicators {
+    bottom: 0;
+}
+
+.reviews-indicators button {
+    background-color: var(--sage) !important;
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 50% !important;
+    opacity: 0.4;
+}
+
+.reviews-indicators button.active {
+    opacity: 1;
+}
+
+#reviewsCarousel .carousel-control-prev-icon,
+#reviewsCarousel .carousel-control-next-icon {
+    filter: none;
+    background-image: none;
+}
+
+#reviewsCarousel .carousel-control-prev-icon::after {
+    content: '\2039';
+    font-size: 2rem;
+    color: var(--sage);
+    font-weight: 700;
+}
+
+#reviewsCarousel .carousel-control-next-icon::after {
+    content: '\203A';
+    font-size: 2rem;
+    color: var(--sage);
+    font-weight: 700;
+}
+
+
+/* ========================================
+   FORMS
+   - Unified style for inputs
+   - Cream background, soft border
+======================================== */
+/* .formulario-catering moved to modal */
+
+.form-control,
+.form-select {
+    border: 1px solid rgba(79, 95, 85, 0.2);
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+    background-color: white;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Input focus state */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(110, 127, 115, 0.2);
+    outline: none;
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+    color: var(--charcoal);
+}
+
+
+.card-pedido {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid rgba(79, 95, 85, 0.1);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.card-pedido h3 {
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+
+/* ========================================
+   ORDER MODAL (Order Confirmation)
+   - Layout: fields + totals at the top
+   - Item list with image + info
+======================================== */
+.modal-pedido-content {
+    background-color: var(--cream);
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.modal-pedido-header {
+    border-bottom: none;
+    padding: 1.5rem 1.5rem 0;
+    position: relative;
+}
+
+.modal-pedido-header .titulo-secao {
+    margin-bottom: 0;
+}
+
+.modal-pedido-header .titulo-secao::after {
+    margin-top: 0.5rem;
+}
+
+.modal-pedido-header .btn-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.modal-pedido-content .modal-body {
+    padding: 1.5rem 2rem 2rem;
+}
+
+/* Top: fields + totals side by side */
+.pedido-topo {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.pedido-campos {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.pedido-campo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.pedido-campo label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    white-space: nowrap;
+    min-width: 70px;
+    margin: 0;
+}
+
+.pedido-campo .form-control {
+    flex: 1;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+/* Totals block */
+.pedido-totais {
+    flex-shrink: 0;
+    text-align: right;
+    min-width: 160px;
+}
+
+.pedido-total-principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.pedido-total-label {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--charcoal);
+}
+
+.pedido-total-valor {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--clay);
+}
+
+.pedido-total-detalhe {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--olive-gray);
+    line-height: 1.8;
+}
+
+/* Order items list */
+.pedido-itens-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.pedido-item-card {
+    display: flex;
+    gap: 1rem;
+    background: white;
+    border-radius: 12px;
+    padding: 0.75rem;
+    border: 1px solid rgba(79, 95, 85, 0.1);
+    align-items: center;
+}
+
+.pedido-item-card img {
+    width: 100px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.pedido-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pedido-item-info h4 {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.pedido-item-info p {
+    font-size: 0.85rem;
+    color: var(--olive-gray);
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+.pedido-item-preco {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--sage);
+    flex-shrink: 0;
+}
+
+.pedido-item-remover {
+    background: none;
+    border: none;
+    color: var(--clay);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+}
+
+.pedido-item-remover:hover {
+    opacity: 0.7;
+}
+
+/* Menu inside the modal */
+.pedido-menu-section {
+    margin-top: 0.5rem;
+}
+
+.pedido-menu-titulo {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--charcoal);
+    margin-bottom: 0.75rem;
+}
+
+.pedido-menu-tabs {
+    display: flex;
+    gap: 0.35rem;
+    list-style: none;
+    padding: 0;
+    border: none;
+    flex-wrap: wrap;
+}
+
+.pedido-tab-btn {
+    font-family: var(--fonte-corpo);
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.9rem;
+    border: 1.5px solid var(--sage);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sage);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pedido-tab-btn.active,
+.pedido-tab-btn:hover {
+    background-color: var(--sage);
+    color: var(--cream);
+}
+
+/* Mini card grid inside the modal */
+.pedido-menu-grid-wrap {
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.pedido-menu-grid-wrap::-webkit-scrollbar {
+    width: 5px;
+}
+
+.pedido-menu-grid-wrap::-webkit-scrollbar-thumb {
+    background-color: var(--sage);
+    border-radius: 3px;
+}
+
+.pedido-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.pedido-menu-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(79, 95, 85, 0.1);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pedido-menu-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.pedido-menu-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.pedido-menu-card-info {
+    padding: 0.4rem 0.5rem;
+}
+
+.pedido-menu-card-info h6 {
+    font-family: var(--fonte-titulo);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pedido-menu-card-info .preco {
+    font-size: 0.8rem;
+    padding: 0;
+    margin: 0;
+}
+
+@media (max-width: 767.98px) {
+    .pedido-menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Empty message */
+.pedido-vazio {
+    text-align: center;
+    color: var(--olive-gray);
+    font-style: italic;
+    padding: 2rem;
+}
+
+@media (max-width: 767.98px) {
+    .pedido-topo {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .pedido-totais {
+        width: 100%;
+    }
+}
+
+/* Clickable menu card */
+.card-menu-clicavel {
+    cursor: pointer;
+}
+
+/* Clickable package card */
+.card-pacote-clicavel {
+    cursor: pointer;
+}
+
+
+/* ========================================
+   CATERING PACKAGE MODALS
+======================================== */
+.modal-pacote-content {
+    background-color: var(--cream);
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.modal-pacote-header {
+    border-bottom: none;
+    padding: 1.5rem 1.5rem 0;
+    position: relative;
+}
+
+.modal-pacote-header .titulo-secao {
+    margin-bottom: 0;
+}
+
+.modal-pacote-header .titulo-secao::after {
+    margin-top: 0.5rem;
+}
+
+.modal-pacote-header .btn-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.modal-pacote-content .modal-body {
+    padding: 1.5rem 2rem 2rem;
+}
+
+.pacote-subtitulo {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--olive-gray);
+    margin-bottom: 0.5rem;
+}
+
+.pacote-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.5rem;
+}
+
+.pacote-lista li {
+    padding: 0.4rem 0;
+    font-size: 0.95rem;
+    color: var(--charcoal);
+    border-bottom: 1px solid rgba(79, 95, 85, 0.08);
+}
+
+.pacote-lista li::before {
+    content: '\2713';
+    color: var(--sage);
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.pacote-label {
+    font-size: 0.85rem;
+    color: var(--olive-gray);
+    display: block;
+    line-height: 1;
+}
+
+.pacote-preco {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--clay);
+}
+
+.pacote-capacidade {
+    font-size: 0.9rem;
+    color: var(--olive-gray);
+    background: white;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid rgba(79, 95, 85, 0.12);
+}
+
+
+/* ========================================
+   INQUIRY MODAL (Catering)
+   - Larger modal for inquiry form
+======================================== */
+.modal-inquiry-content {
+    background-color: var(--cream);
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.modal-inquiry-header {
+    border-bottom: none;
+    padding: 1.5rem 1.5rem 0;
+    position: relative;
+}
+
+.modal-inquiry-header .titulo-secao {
+    margin-bottom: 0;
+}
+
+.modal-inquiry-header .titulo-secao::after {
+    margin-top: 0.5rem;
+}
+
+.modal-inquiry-header .btn-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.modal-inquiry-content .modal-body {
+    padding: 1.5rem 2rem 2rem;
+}
+
+
+/* ========================================
+   RESERVATION MODAL
+   - Modal style for reservation form
+======================================== */
+.modal-reserva-content {
+    background-color: var(--cream);
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.modal-reserva-header {
+    border-bottom: none;
+    padding: 1.5rem 1.5rem 0;
+    position: relative;
+}
+
+.modal-reserva-header .titulo-secao {
+    margin-bottom: 0;
+}
+
+.modal-reserva-header .titulo-secao::after {
+    margin-top: 0.5rem;
+}
+
+.modal-reserva-header .btn-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.modal-reserva-content .modal-body {
+    padding: 1rem 1.5rem 1.5rem;
+}
+
+.modal-reserva-content .card-pedido {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding: 0;
+}
+
+
+
+
+/* ========================================
+   GALLERY - Thumbnails + Modal Carousel
+   Flex grid: 3 columns, 2 rows
+======================================== */
+
+/* Gallery flex container: 3 per row */
+.galeria-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Each photo takes 1/6 of the width (6 per row) */
+.galeria-grid .galeria-thumb {
+    width: calc((100% - 3.75rem) / 6);
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.galeria-thumb {
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria-thumb:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(196, 122, 90, 0.3);
+}
+
+.modal-galeria-content {
+    background-color: var(--charcoal);
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.modal-galeria-header {
+    background-color: var(--charcoal);
+    border-bottom: none;
+    padding: 1rem 1.5rem;
+    color: var(--cream);
+}
+
+.modal-galeria-content .carousel-item img {
+    border-radius: 0;
+    object-fit: cover;
+    max-height: 70vh;
+}
+
+.modal-galeria-content .carousel-indicators button {
+    background-color: var(--clay);
+}
+
+
+/* ========================================
+   LOCATION SECTION
+   - Map + reviews side by side
+======================================== */
+.secao-localizacao {
+    padding: 3rem 0;
+    background-color: var(--cream);
+}
+
+.endereco-info {
+    font-family: var(--fonte-corpo);
+    font-size: 0.95rem;
+    color: var(--olive-gray);
+}
+
+.endereco-info i {
+    color: var(--clay);
+}
+
+
+/* ========================================
+   FOOTER
+   - Charcoal background, light text
+   - Social links with hover
+======================================== */
+.rodape {
+    background-color: var(--charcoal);
+    color: rgba(246, 241, 231, 0.7);
+    padding: 2rem 0;
+}
+
+/* Social media links */
+.link-social {
+    color: rgba(246, 241, 231, 0.7);
+    font-size: 1.25rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+    text-decoration: none;
+}
+
+.link-social:hover,
+.link-social:focus {
+    color: var(--clay);
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   RESPONSIVENESS - MEDIA QUERIES
+   Mobile-first: base styles are for mobile,
+   media queries add styles for larger screens.
+======================================== */
+
+/* --- MOBILE/TABLET: reduce lateral padding site-wide --- */
+@media (max-width: 991.98px) {
+    .container {
+        padding-left: 0.375rem;
+        padding-right: 0.375rem;
+    }
+}
+
+/* --- MOBILE/TABLET: hero two-column layout --- */
+@media (max-width: 991.98px) {
+    .hero-wrapper {
+        grid-template-columns: 35% 65%;
+        grid-template-rows: auto auto;
+    }
+
+    .hero-section {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        min-height: auto;
+    }
+
+    .hero-info {
+        grid-column: 1;
+        grid-row: 1;
+        z-index: auto;
+        background: transparent;
+        text-align: left;
+        align-items: flex-start;
+        padding: 2rem;
+    }
+
+    .hero-titulo {
+        color: var(--charcoal);
+    }
+
+    .hero-subtitulo {
+        display: none;
+    }
+
+    .hero-action-bar {
+        grid-column: 1;
+        grid-row: 2;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0 2rem 2rem;
+        width: auto;
+        align-self: start;
+    }
+
+    .hero-action-btn {
+        border-radius: 0.5rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* --- TABLET (768px+) --- */
+@media (min-width: 768px) {
+    .secao-destaques,
+    .secao-pratos,
+    .secao-menu,
+    .secao-catering,
+    .secao-localizacao {
+        padding: 4rem 0;
+    }
+}
+
+/* --- DESKTOP (992px+) --- */
+@media (min-width: 992px) {
+    .hero-section {
+        min-height: 80vh;
+    }
+
+    .secao-destaques,
+    .secao-pratos,
+    .secao-menu,
+    .secao-catering,
+    .secao-localizacao {
+        padding: 5rem 0;
+    }
+
+    /* Inquiry modal is wider on desktop - handled by modal-lg */
+}
+
+/* --- MOBILE: hero stacked, horizontal highlight cards, filter stacks --- */
+@media (max-width: 767.98px) {
+
+    /* Hero: single column, image full-width on top, buttons below */
+    .hero-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+    }
+
+    .hero-section {
+        grid-column: 1;
+        grid-row: 1;
+        min-height: 30vh;
+    }
+
+    .hero-info {
+        display: none;
+    }
+
+    .hero-action-bar {
+        grid-column: 1;
+        grid-row: 2;
+        flex-direction: row;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        width: 100%;
+    }
+
+    .hero-action-btn {
+        border-radius: 2rem;
+        padding: 0.6rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    /* Highlight cards: horizontal layout (icon left, text right) */
+    .card-destaque {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .card-destaque i {
+        font-size: 2.5rem;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .card-destaque p {
+        display: none;
+    }
+
+    /* Menu filters stack */
+    .menu-layout {
+        flex-direction: column;
+    }
+
+    .menu-filtros {
+        width: 100%;
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        padding: 1rem;
+    }
+
+    .filtros-titulo {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .filtro-item {
+        border-bottom: none;
+        padding: 0.25rem 0;
+        gap: 0.5rem;
+    }
+
+    .menu-scroll-area {
+        max-height: 500px;
+    }
+
+    /* Reviews: 1 card per slide, stacked vertically */
+    .review-slide-duo {
+        flex-direction: column;
+        padding: 0 2.5rem 2rem;
+        gap: 1rem;
+    }
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+   - Focus visible for keyboard navigation
+   - Respects prefers-reduced-motion
+======================================== */
+
+/* Visible focus outline for keyboard navigation */
+*:focus-visible {
+    outline: 3px solid var(--sage);
+    outline-offset: 2px;
+}
+
+/* Disables animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .animate-fadeup {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* ========================================
+   DIETARY FILTERS — PURE CSS (no JS)
+   Uses the :has() selector to hide menu cards
+   when a checkbox is checked and the card
+   does NOT have that diet in data-diet.
+   ======================================== */
+
+/* When "gluten-free" is checked, hide items without that tag */
+.menu-layout:has(input[data-filtro="gluten-free"]:checked) .card-menu-item:not([data-diet*="gluten-free"]) {
+    display: none;
+}
+
+/* When "vegan" is checked, hide items without that tag */
+.menu-layout:has(input[data-filtro="vegan"]:checked) .card-menu-item:not([data-diet*="vegan"]) {
+    display: none;
+}
+
+/* When "nut-free" is checked, hide items without that tag */
+.menu-layout:has(input[data-filtro="nut-free"]:checked) .card-menu-item:not([data-diet*="nut-free"]) {
+    display: none;
+}
+
+/* When "dairy-free" is checked, hide items without that tag */
+.menu-layout:has(input[data-filtro="dairy-free"]:checked) .card-menu-item:not([data-diet*="dairy-free"]) {
+    display: none;
+}

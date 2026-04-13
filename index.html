@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Pallet — Modern Plant-Based Dining in Ottawa</title>
+
+    <!-- ========================================
+         GOOGLE FONTS
+         Fraunces = headings
+         Inter = body text
+    ======================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- ========================================
+         BOOTSTRAP 5 - CDN
+         CSS framework for grid, components and responsiveness
+    ======================================== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ========================================
+         BOOTSTRAP ICONS - for site icons
+    ======================================== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========================================
+         MAIN NAVIGATION
+         - Sticky navbar at the top
+         - Logo + links + CTA button
+         - Collapses into hamburger on mobile
+    ======================================== -->
+    <nav class="navbar navbar-expand-lg sticky-top" aria-label="Navegação principal">
+        <div class="container">
+
+            <!-- Restaurant logo -->
+            <a class="navbar-brand" href="#inicio">
+                <i class="bi bi-flower1 me-2" aria-hidden="true"></i>
+                <span>Plant Pallet</span>
+            </a>
+
+            <!-- Hamburger button - shows on mobile -->
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Abrir menu de navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#catering">Catering</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#localizacao">Location</a>
+                    </li>
+                    <!-- Main CTA button -->
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-primary-custom" href="#" data-bs-toggle="modal" data-bs-target="#reservaModal">Reserve a Table</a> <!-- I add my own style to Bootstrap btn here -->
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ========================================
+         HERO SECTION
+
+         RESPONSIVE PICTURE
+         Decision: use <picture> with 4 WebP sizes
+         generated from the original hero.png (1008x1069, 2.4MB).
+         The browser automatically picks the smallest file
+         that fits the viewport, saving bandwidth:
+           - 480w  →  36KB  (mobile)
+           - 768w  →  87KB  (tablet)
+           - 1200w → 164KB  (laptop)
+           - 1920w → 281KB  (desktop full)
+         Fallback: original hero.png for browsers without WebP.
+    ============================================= -->
+    <div class="hero-wrapper">
+        <header id="inicio" class="hero-section">
+            <picture class="hero-picture">
+                <source media="(max-width: 767px)"  srcset="images/hero-480w.webp"  type="image/webp">
+                <source media="(max-width: 991px)"  srcset="images/hero-tablet.webp" type="image/webp">
+                <source media="(max-width: 1200px)" srcset="images/hero-1200w.webp" type="image/webp">
+                <source srcset="images/hero-1920w.webp" type="image/webp">
+                <img src="images/hero.png" alt="Interior do restaurante Plant Pallet com plantas e luz natural" class="hero-img">
+            </picture>
+        </header>
+        <div class="hero-info">
+            <h1 class="hero-titulo animate-fadeup">
+                Modern plant-based<br>Dining in Ottawa
+            </h1>
+            <p class="hero-subtitulo animate-fadeup delay-1">
+                Seasonal ingredients, local sourcing, and creative flavors — all 100% plant-based.
+            </p>
+        </div>
+        <div class="hero-action-bar">
+            <a href="#menu" class="hero-action-btn">View Menu</a>
+            <a href="#catering" class="hero-action-btn">Catering</a>
+            <a href="#" class="hero-action-btn" data-bs-toggle="modal" data-bs-target="#pedidoModal">Order Takeout</a>
+        </div>
+    </div>
+
+
+    <!-- ========================================
+         Highlights section
+
+         This section uses Bootstrap to organize the layout.
+
+         It shows 3 cards with an icon and some text.
+         The cards are arranged using the grid system.
+         There is also a small hover effect to make them feel more interactive.
+    ======================================== -->
+    <section class="secao-destaques" aria-labelledby="destaques-titulo">
+        <div class="container">
+            <h2 id="destaques-titulo" class="visually-hidden">Destaques</h2>
+
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-12 col-md-4">
+                    <div class="card-destaque"> <!-- I add my own style here -->
+                        <i class="bi bi-flower2" aria-hidden="true"></i>
+                        <h3>Seasonal + Local Sourcing</h3>
+                        <p>Fresh ingredients from Ontario farms, changing with the seasons.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-12 col-md-4">
+                    <div class="card-destaque"> <!-- I add my own style here -->
+                        <i class="bi bi-heart-pulse" aria-hidden="true"></i>
+                        <h3>Dietary Options</h3>
+                        <p>Gluten-free, nut-free, and soy-free options clearly marked on our menu.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-12 col-md-4">
+                    <div class="card-destaque">  <!-- I add my own style here -->
+                        <i class="bi bi-calendar-event" aria-hidden="true"></i>
+                        <h3>Events &amp; Catering</h3>
+                        <p>From intimate dinners to corporate events — we bring the plant-based experience to you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========================================
+         Featured Dishes section
+
+         - Cards with image and text
+         - Uses Bootstrap grid for responsive layout
+    ======================================== -->
+    <section class="secao-pratos" aria-labelledby="pratos-titulo"> <!-- I add my own style here -->
+        <div class="container">
+            <h2 id="pratos-titulo" class="titulo-secao">Featured Dishes</h2>
+
+            <div class="row g-4">
+                <!-- Plate 1 -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card-prato" role="button" tabindex="0"
+                         data-bs-toggle="modal" data-bs-target="#pedidoModal">
+                        <div class="card-prato-img">
+                            <img src="images/featured-bowl.jpg"
+                                 alt="Signature Bowl - prato principal com vegetais grelhados"
+                                 class="img-fluid"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-prato-info"> <!-- I add my own style here -->
+                            <h3>Signature Bowl</h3>
+                            <p class="preco">$18</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Plate 2 -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <!-- I add class to Bootstrap here to my own style here -->
+                    <div class="card-prato" role="button" tabindex="0"   
+                         data-bs-toggle="modal" data-bs-target="#pedidoModal">
+                        <div class="card-prato-img">
+                            <img src="images/featured-salad.jpg"
+                                 alt="Signature Salad com folhas frescas e molho especial"
+                                 class="img-fluid"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-prato-info">
+                            <h3>Signature Salad</h3>
+                            <p class="preco">$15</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Plate 3 -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card-prato" role="button" tabindex="0"
+                         data-bs-toggle="modal" data-bs-target="#pedidoModal">
+                        <div class="card-prato-img">
+                            <img src="images/featured-risotto.jpg"
+                                 alt="Highlights Bowl com grãos e vegetais da estação"
+                                 class="img-fluid"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-prato-info">
+                            <h3>Highlights Bowl</h3>
+                            <p class="preco">$20</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Plate 4 -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card-prato" role="button" tabindex="0"
+                         data-bs-toggle="modal" data-bs-target="#pedidoModal">
+                        <div class="card-prato-img">
+                            <img src="images/featured-harvest.jpg"
+                                 alt="Harvest Power Bowl com proteínas vegetais"
+                                 class="img-fluid"
+                                 loading="lazy">
+                        </div>
+                        <div class="card-prato-info">
+                            <h3>Harvest Power Bowl</h3>
+                            <p class="preco">$32</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========================================
+         Menu section
+
+         I used Bootstrap here for layout, tabs and modals.
+         Some parts I customized by myself.
+
+         For example, the card-menu-item is my own design and style.
+         The layout of the filters and the scroll area are also custom.
+
+         Bootstrap is mainly used for grid, tabs and modals.
+
+         It’s not perfect but it works.
+         For example, I repeated some cards manually instead of using JS.
+
+         I repeated the menu cards many times across different tabs.
+         Each card has the same structure (image, name, price),
+         only the content changes.
+
+         This could be improved using JavaScript or a template system,
+         but for now I did it manually.
+    ======================================== -->
+    <section id="menu" class="secao-menu" aria-labelledby="menu-titulo">
+        <div class="container">
+            <h2 id="menu-titulo" class="titulo-secao">Menu</h2>
+
+            <!-- Menu navigation tabs -->
+            <ul class="nav nav-tabs-custom mb-4" id="menuTabs" role="tablist"> <!-- I add my own style to Bootstrap nav tabs here -->
+                <li class="nav-item" role="presentation">
+                    <button class="nav-tab-btn active" id="crafts-tab"
+                            data-bs-toggle="tab" data-bs-target="#crafts"
+                            type="button" role="tab"
+                            aria-controls="crafts" aria-selected="true">
+                        Crafts
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-tab-btn" id="salads-tab"
+                            data-bs-toggle="tab" data-bs-target="#salads"
+                            type="button" role="tab"
+                            aria-controls="salads" aria-selected="false">
+                        Salads
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-tab-btn" id="entrees-tab"
+                            data-bs-toggle="tab" data-bs-target="#entrees"
+                            type="button" role="tab"
+                            aria-controls="entrees" aria-selected="false">
+                        Entrées
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-tab-btn" id="drinks-tab"
+                            data-bs-toggle="tab" data-bs-target="#drinks"
+                            type="button" role="tab"
+                            aria-controls="drinks" aria-selected="false">
+                        Drinks
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-tab-btn" id="desserts-tab"
+                            data-bs-toggle="tab" data-bs-target="#desserts"
+                            type="button" role="tab"
+                            aria-controls="desserts" aria-selected="false">
+                        Desserts
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Layout: Side filters + Scrollable grid -->
+            <div class="menu-layout">
+
+                <!-- Dietary filters (sidebar) -->
+                <aside class="menu-filtros"> <!-- I add my own style here, this is not Bootstrap -->
+                    <h5 class="filtros-titulo">Dietary filters</h5>
+                    <div class="filtro-item">
+                        <span class="filtro-label">Gluten-free</span>
+                        <label class="filtro-toggle">
+                            <input type="checkbox" data-filtro="gluten-free">
+                            <span class="filtro-slider"></span>
+                        </label>
+                    </div>
+                    <div class="filtro-item">
+                        <span class="filtro-label">Vegan</span>
+                        <label class="filtro-toggle">
+                            <input type="checkbox" data-filtro="vegan">
+                            <span class="filtro-slider"></span>
+                        </label>
+                    </div>
+                    <div class="filtro-item">
+                        <span class="filtro-label">Nut-free</span>
+                        <label class="filtro-toggle">
+                            <input type="checkbox" data-filtro="nut-free">
+                            <span class="filtro-slider"></span>
+                        </label>
+                    </div>
+                    <div class="filtro-item">
+                        <span class="filtro-label">Dairy-free</span>
+                        <label class="filtro-toggle">
+                            <input type="checkbox" data-filtro="dairy-free">
+                            <span class="filtro-slider"></span>
+                        </label>
+                    </div>
+                </aside>
+
+                <!-- Scrollable menu area -->
+                <div class="menu-scroll-area">
+                    <div class="tab-content" id="menuTabContent">
+
+                        <!-- TAB: Crafts (12 items) -->
+                        <div class="tab-pane fade show active" id="crafts"
+                             role="tabpanel" aria-labelledby="crafts-tab">
+                            <div class="row g-3">
+                                <div class="col-6 col-lg-4">
+                                    <!-- I add my own style here, Bootstrap handles the modal -->
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Golden Air Lentil Bisque" data-preco="14"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-craft-bowl.jpg"
+                                             alt="Golden Air Lentil Bisque" class="img-fluid" loading="lazy">
+                                        <h4>Golden Air Lentil Bisque</h4>
+                                        <p class="preco">$14</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Garden Asparagus Risotto" data-preco="18"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/menu-rolls.jpg"
+                                             alt="Garden Asparagus Risotto" class="img-fluid" loading="lazy">
+                                        <h4>Garden Asparagus Risotto</h4>
+                                        <p class="preco">$18</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Roasted Beet Tartare" data-preco="16"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-bowl-dark.jpg"
+                                             alt="Roasted Beet Tartare" class="img-fluid" loading="lazy">
+                                        <h4>Roasted Beet Tartare</h4>
+                                        <p class="preco">$16</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Truffle Asparagus" data-preco="19"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/menu-cutlet.jpg"
+                                             alt="Truffle Asparagus" class="img-fluid" loading="lazy">
+                                        <h4>Truffle Asparagus</h4>
+                                        <p class="preco">$19</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Smoked Carrot Lox" data-preco="15"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-sesame-tower.jpg"
+                                             alt="Smoked Carrot Lox" class="img-fluid" loading="lazy">
+                                        <h4>Smoked Carrot Lox</h4>
+                                        <p class="preco">$15</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Forest Mushroom Risotto" data-preco="21"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/menu-stir-fry.jpg"
+                                             alt="Forest Mushroom Risotto" class="img-fluid" loading="lazy">
+                                        <h4>Forest Mushroom Risotto</h4>
+                                        <p class="preco">$21</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Wild Garlic Soup" data-preco="13"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-craft-bowl.jpg"
+                                             alt="Wild Garlic Soup" class="img-fluid" loading="lazy">
+                                        <h4>Wild Garlic Soup</h4>
+                                        <p class="preco">$13</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Charred Corn Chowder" data-preco="15"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/menu-wrap.jpg"
+                                             alt="Charred Corn Chowder" class="img-fluid" loading="lazy">
+                                        <h4>Charred Corn Chowder</h4>
+                                        <p class="preco">$15</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Artichoke Dip Plate" data-preco="14"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/menu-grilled-platter.jpg"
+                                             alt="Artichoke Dip Plate" class="img-fluid" loading="lazy">
+                                        <h4>Artichoke Dip Plate</h4>
+                                        <p class="preco">$14</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Tempeh Lettuce Wraps" data-preco="16"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-rolls.jpg"
+                                             alt="Tempeh Lettuce Wraps" class="img-fluid" loading="lazy">
+                                        <h4>Tempeh Lettuce Wraps</h4>
+                                        <p class="preco">$16</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Zucchini Fritters" data-preco="13"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/menu-cutlet.jpg"
+                                             alt="Zucchini Fritters" class="img-fluid" loading="lazy">
+                                        <h4>Zucchini Fritters</h4>
+                                        <p class="preco">$13</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Stuffed Mushroom Caps" data-preco="17"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/menu-bowl-dark.jpg"
+                                             alt="Stuffed Mushroom Caps" class="img-fluid" loading="lazy">
+                                        <h4>Stuffed Mushroom Caps</h4>
+                                        <p class="preco">$17</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Salads (12 items) -->
+                        <div class="tab-pane fade" id="salads"
+                             role="tabpanel" aria-labelledby="salads-tab">
+                            <div class="row g-3">
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Kale Caesar" data-preco="14"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/menu-salad-colorful.jpg"
+                                             alt="Kale Caesar Salad" class="img-fluid" loading="lazy">
+                                        <h4>Kale Caesar</h4>
+                                        <p class="preco">$14</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Harvest Grain Salad" data-preco="16"
+                                         data-diet="vegan,dairy-free">
+                                        <img src="images/featured-salad.jpg"
+                                             alt="Harvest Grain Salad" class="img-fluid" loading="lazy">
+                                        <h4>Harvest Grain Salad</h4>
+                                        <p class="preco">$16</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Rainbow Buddha Bowl" data-preco="18"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-craft-bowl.jpg"
+                                             alt="Rainbow Buddha Bowl" class="img-fluid" loading="lazy">
+                                        <h4>Rainbow Buddha Bowl</h4>
+                                        <p class="preco">$18</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Mediterranean Quinoa" data-preco="16"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-salad-colorful.jpg"
+                                             alt="Mediterranean Quinoa" class="img-fluid" loading="lazy">
+                                        <h4>Mediterranean Quinoa</h4>
+                                        <p class="preco">$16</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Avocado Citrus Salad" data-preco="15"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/featured-salad.jpg"
+                                             alt="Avocado Citrus Salad" class="img-fluid" loading="lazy">
+                                        <h4>Avocado Citrus Salad</h4>
+                                        <p class="preco">$15</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Roasted Beet & Walnut" data-preco="17"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/menu-bowl-dark.jpg"
+                                             alt="Roasted Beet & Walnut" class="img-fluid" loading="lazy">
+                                        <h4>Roasted Beet & Walnut</h4>
+                                        <p class="preco">$17</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Thai Mango Slaw" data-preco="14"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/menu-salad-colorful.jpg"
+                                             alt="Thai Mango Slaw" class="img-fluid" loading="lazy">
+                                        <h4>Thai Mango Slaw</h4>
+                                        <p class="preco">$14</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Grilled Peach Arugula" data-preco="16"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/featured-salad.jpg"
+                                             alt="Grilled Peach Arugula" class="img-fluid" loading="lazy">
+                                        <h4>Grilled Peach Arugula</h4>
+                                        <p class="preco">$16</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Warm Lentil Salad" data-preco="15"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-craft-bowl.jpg"
+                                             alt="Warm Lentil Salad" class="img-fluid" loading="lazy">
+                                        <h4>Warm Lentil Salad</h4>
+                                        <p class="preco">$15</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Shaved Fennel Citrus" data-preco="14"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-salad-colorful.jpg"
+                                             alt="Shaved Fennel Citrus" class="img-fluid" loading="lazy">
+                                        <h4>Shaved Fennel Citrus</h4>
+                                        <p class="preco">$14</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Edamame Crunch Bowl" data-preco="16"
+                                         data-diet="vegan,dairy-free">
+                                        <img src="images/featured-salad.jpg"
+                                             alt="Edamame Crunch Bowl" class="img-fluid" loading="lazy">
+                                        <h4>Edamame Crunch Bowl</h4>
+                                        <p class="preco">$16</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Charred Broccoli Caesar" data-preco="15"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/menu-salad-colorful.jpg"
+                                             alt="Charred Broccoli Caesar" class="img-fluid" loading="lazy">
+                                        <h4>Charred Broccoli Caesar</h4>
+                                        <p class="preco">$15</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Entrees (12 items) -->
+                        <div class="tab-pane fade" id="entrees"
+                             role="tabpanel" aria-labelledby="entrees-tab">
+                            <div class="row g-3">
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Harvest Power Bowl" data-preco="32"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/featured-harvest.jpg"
+                                             alt="Harvest Power Bowl" class="img-fluid" loading="lazy">
+                                        <h4>Harvest Power Bowl</h4>
+                                        <p class="preco">$32</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Quinoa Stuffed Peppers" data-preco="24"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-grilled-platter.jpg"
+                                             alt="Quinoa Stuffed Peppers" class="img-fluid" loading="lazy">
+                                        <h4>Quinoa Stuffed Peppers</h4>
+                                        <p class="preco">$24</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Cauliflower Steak" data-preco="28"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-cutlet.jpg"
+                                             alt="Cauliflower Steak" class="img-fluid" loading="lazy">
+                                        <h4>Cauliflower Steak</h4>
+                                        <p class="preco">$28</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Eggplant Parmigiana" data-preco="26"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/menu-stir-fry.jpg"
+                                             alt="Eggplant Parmigiana" class="img-fluid" loading="lazy">
+                                        <h4>Eggplant Parmigiana</h4>
+                                        <p class="preco">$26</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Black Bean Tacos" data-preco="22"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-wrap.jpg"
+                                             alt="Black Bean Tacos" class="img-fluid" loading="lazy">
+                                        <h4>Black Bean Tacos</h4>
+                                        <p class="preco">$22</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Pad Thai Noodles" data-preco="24"
+                                         data-diet="vegan,dairy-free">
+                                        <img src="images/menu-stir-fry.jpg"
+                                             alt="Pad Thai Noodles" class="img-fluid" loading="lazy">
+                                        <h4>Pad Thai Noodles</h4>
+                                        <p class="preco">$24</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Shepherd's Pie" data-preco="28"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/menu-grilled-platter.jpg"
+                                             alt="Shepherd's Pie" class="img-fluid" loading="lazy">
+                                        <h4>Shepherd's Pie</h4>
+                                        <p class="preco">$28</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Grilled Portobello Steak" data-preco="30"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/menu-cutlet.jpg"
+                                             alt="Grilled Portobello Steak" class="img-fluid" loading="lazy">
+                                        <h4>Grilled Portobello Steak</h4>
+                                        <p class="preco">$30</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Coconut Curry Bowl" data-preco="26"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/menu-craft-bowl.jpg"
+                                             alt="Coconut Curry Bowl" class="img-fluid" loading="lazy">
+                                        <h4>Coconut Curry Bowl</h4>
+                                        <p class="preco">$26</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Wild Mushroom Pasta" data-preco="27"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/menu-bowl-dark.jpg"
+                                             alt="Wild Mushroom Pasta" class="img-fluid" loading="lazy">
+                                        <h4>Wild Mushroom Pasta</h4>
+                                        <p class="preco">$27</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Jackfruit BBQ Sandwich" data-preco="23"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/menu-wrap.jpg"
+                                             alt="Jackfruit BBQ Sandwich" class="img-fluid" loading="lazy">
+                                        <h4>Jackfruit BBQ Sandwich</h4>
+                                        <p class="preco">$23</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Teriyaki Tempeh Bowl" data-preco="25"
+                                         data-diet="vegan,dairy-free">
+                                        <img src="images/menu-stir-fry.jpg"
+                                             alt="Teriyaki Tempeh Bowl" class="img-fluid" loading="lazy">
+                                        <h4>Teriyaki Tempeh Bowl</h4>
+                                        <p class="preco">$25</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Drinks (12 items) -->
+                        <div class="tab-pane fade" id="drinks"
+                             role="tabpanel" aria-labelledby="drinks-tab">
+                            <div class="row g-3">
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Green Garden Smoothie" data-preco="10"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/drink-smoothie-trio.jpg"
+                                             alt="Green Garden Smoothie" class="img-fluid" loading="lazy">
+                                        <h4>Green Garden Smoothie</h4>
+                                        <p class="preco">$10</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Lavender Lemonade" data-preco="9"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/drink-fresh-juice.jpg"
+                                             alt="Lavender Lemonade" class="img-fluid" loading="lazy">
+                                        <h4>Lavender Lemonade</h4>
+                                        <p class="preco">$9</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Turmeric Golden Latte" data-preco="8"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/drink-frozen.jpg"
+                                             alt="Turmeric Golden Latte" class="img-fluid" loading="lazy">
+                                        <h4>Turmeric Golden Latte</h4>
+                                        <p class="preco">$8</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Berry Kombucha" data-preco="9"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/drink-berry-smoothie.jpg"
+                                             alt="Berry Kombucha" class="img-fluid" loading="lazy">
+                                        <h4>Berry Kombucha</h4>
+                                        <p class="preco">$9</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Matcha Oat Latte" data-preco="8"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/drink-cocktails.jpg"
+                                             alt="Matcha Oat Latte" class="img-fluid" loading="lazy">
+                                        <h4>Matcha Oat Latte</h4>
+                                        <p class="preco">$8</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Cold Brew Tonic" data-preco="10"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/drink-frozen.jpg"
+                                             alt="Cold Brew Tonic" class="img-fluid" loading="lazy">
+                                        <h4>Cold Brew Tonic</h4>
+                                        <p class="preco">$10</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Hibiscus Iced Tea" data-preco="7"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/drink-berry-smoothie.jpg"
+                                             alt="Hibiscus Iced Tea" class="img-fluid" loading="lazy">
+                                        <h4>Hibiscus Iced Tea</h4>
+                                        <p class="preco">$7</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Ginger Turmeric Shot" data-preco="5"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/drink-fresh-juice.jpg"
+                                             alt="Ginger Turmeric Shot" class="img-fluid" loading="lazy">
+                                        <h4>Ginger Turmeric Shot</h4>
+                                        <p class="preco">$5</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Açaí Smoothie Bowl" data-preco="12"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/drink-smoothie-trio.jpg"
+                                             alt="Açaí Smoothie Bowl" class="img-fluid" loading="lazy">
+                                        <h4>Açaí Smoothie Bowl</h4>
+                                        <p class="preco">$12</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Sparkling Elderflower" data-preco="8"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/drink-cocktails.jpg"
+                                             alt="Sparkling Elderflower" class="img-fluid" loading="lazy">
+                                        <h4>Sparkling Elderflower</h4>
+                                        <p class="preco">$8</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Chai Oat Latte" data-preco="9"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/drink-frozen.jpg"
+                                             alt="Chai Oat Latte" class="img-fluid" loading="lazy">
+                                        <h4>Chai Oat Latte</h4>
+                                        <p class="preco">$9</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Fresh Pressed Juice" data-preco="9"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/drink-fresh-juice.jpg"
+                                             alt="Fresh Pressed Juice" class="img-fluid" loading="lazy">
+                                        <h4>Fresh Pressed Juice</h4>
+                                        <p class="preco">$9</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Desserts (12 items) -->
+                        <div class="tab-pane fade" id="desserts"
+                             role="tabpanel" aria-labelledby="desserts-tab">
+                            <div class="row g-3">
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Dark Chocolate Avocado Mousse" data-preco="14"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/dessert-berry-bars.jpg"
+                                             alt="Dark Chocolate Avocado Mousse" class="img-fluid" loading="lazy">
+                                        <h4>Dark Chocolate Avocado Mousse</h4>
+                                        <p class="preco">$14</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Coconut Panna Cotta" data-preco="13"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/dessert-panna-cotta.jpg"
+                                             alt="Coconut Panna Cotta" class="img-fluid" loading="lazy">
+                                        <h4>Coconut Panna Cotta</h4>
+                                        <p class="preco">$13</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Mango Sorbet Trio" data-preco="12"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/dessert-sorbet.jpg"
+                                             alt="Mango Sorbet Trio" class="img-fluid" loading="lazy">
+                                        <h4>Mango Sorbet Trio</h4>
+                                        <p class="preco">$12</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Cashew Cheesecake" data-preco="15"
+                                         data-diet="vegan,dairy-free">
+                                        <img src="images/dessert-cheesecake.jpg"
+                                             alt="Cashew Cheesecake" class="img-fluid" loading="lazy">
+                                        <h4>Cashew Cheesecake</h4>
+                                        <p class="preco">$15</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Pistachio Rose Cake" data-preco="14"
+                                         data-diet="vegan,dairy-free">
+                                        <img src="images/dessert-berry-bars.jpg"
+                                             alt="Pistachio Rose Cake" class="img-fluid" loading="lazy">
+                                        <h4>Pistachio Rose Cake</h4>
+                                        <p class="preco">$14</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Açaí Berry Bowl" data-preco="13"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/dessert-parfait.jpg"
+                                             alt="Açaí Berry Bowl" class="img-fluid" loading="lazy">
+                                        <h4>Açaí Berry Bowl</h4>
+                                        <p class="preco">$13</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Tiramisu Cups" data-preco="14"
+                                         data-diet="vegan,dairy-free">
+                                        <img src="images/dessert-panna-cotta.jpg"
+                                             alt="Tiramisu Cups" class="img-fluid" loading="lazy">
+                                        <h4>Tiramisu Cups</h4>
+                                        <p class="preco">$14</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Lemon Tart" data-preco="12"
+                                         data-diet="vegan,nut-free,dairy-free">
+                                        <img src="images/dessert-cheesecake.jpg"
+                                             alt="Lemon Tart" class="img-fluid" loading="lazy">
+                                        <h4>Lemon Tart</h4>
+                                        <p class="preco">$12</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Banana Nice Cream" data-preco="10"
+                                         data-diet="vegan,gluten-free,nut-free,dairy-free">
+                                        <img src="images/dessert-sorbet.jpg"
+                                             alt="Banana Nice Cream" class="img-fluid" loading="lazy">
+                                        <h4>Banana Nice Cream</h4>
+                                        <p class="preco">$10</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Maple Pecan Brownie" data-preco="13"
+                                         data-diet="vegan,dairy-free">
+                                        <img src="images/dessert-berry-bars.jpg"
+                                             alt="Maple Pecan Brownie" class="img-fluid" loading="lazy">
+                                        <h4>Maple Pecan Brownie</h4>
+                                        <p class="preco">$13</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Chia Seed Pudding" data-preco="11"
+                                         data-diet="vegan,gluten-free,dairy-free">
+                                        <img src="images/dessert-chia-pudding.jpg"
+                                             alt="Chia Seed Pudding" class="img-fluid" loading="lazy">
+                                        <h4>Chia Seed Pudding</h4>
+                                        <p class="preco">$11</p>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-lg-4">
+                                    <div class="card-menu-item" role="button" tabindex="0"
+                                         data-bs-toggle="modal" data-bs-target="#pedidoModal" data-nome="Apple Crumble" data-preco="13"
+                                         data-diet="vegan,dairy-free">
+                                        <img src="images/dessert-parfait.jpg"
+                                             alt="Apple Crumble" class="img-fluid" loading="lazy">
+                                        <h4>Apple Crumble</h4>
+                                        <p class="preco">$13</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu action button -->
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-secondary-custom btn-lg" data-bs-toggle="modal" data-bs-target="#reservaModal">Reserve a Table</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========================================
+         CATERING SECTION
+
+         I used Bootstrap here for layout, grid, carousel and modals.
+         This section combines different parts like banner, info cards, packages, gallery and reviews.
+
+         Some parts I customized myself, like the banner, cards, gallery layout and review styles.
+
+         I repeated some elements like cards and reviews manually.
+         It could be improved using JavaScript or reusable components, but for now I kept it simple.
+    ======================================== -->
+    <section id="catering" class="secao-catering" aria-labelledby="catering-titulo">
+
+        <!-- Full-width banner with background image -->
+        <div class="catering-banner"> <!-- I add my own style here, not Bootstrap -->
+            <div class="catering-banner-overlay">
+                <h2 id="catering-titulo" class="catering-banner-titulo">Catering &amp; Events</h2>
+                <p class="catering-banner-sub">Plant-based catering for memorable gatherings</p>
+                <a href="#" class="btn btn-cta-clay btn-lg" data-bs-toggle="modal" data-bs-target="#inquiryModal">
+                    Inquire Now
+                </a>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <!-- Info cards: capacity, lead time, dietary -->
+            <div class="row g-4 mb-5 mt-5">
+                <div class="col-12 col-md-4">
+                    <div class="card-info-catering text-center"> <!-- I add my own style here, text-center is Bootstrap -->
+                        <i class="bi bi-people" aria-hidden="true"></i>
+                        <h3>Capacity</h3>
+                        <p>10–60 guests</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card-info-catering text-center">
+                        <i class="bi bi-clock" aria-hidden="true"></i>
+                        <h3>Lead Time</h3>
+                        <p>Reach 5–7 days before</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="card-info-catering text-center">
+                        <i class="bi bi-shield-check" aria-hidden="true"></i>
+                        <h3>Dietary Options</h3>
+                        <p>Vegan + gluten-free available</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Catering packages -->
+            <h3 class="subtitulo-secao">Packages</h3>
+            <div class="row g-4 mb-5">
+                <!-- Package 1 -->
+                <div class="col-12 col-md-4">
+                    <div class="card-pacote card-pacote-clicavel" role="button" tabindex="0"
+                         data-bs-toggle="modal" data-bs-target="#pacoteLightModal">
+                        <div class="card-pacote-img">
+                            <img src="images/catering-salad-bowls.jpg"
+                                 alt="Light Lunch Package - refeição leve para eventos"
+                                 class="img-fluid" loading="lazy">
+                        </div>
+                        <div class="card-pacote-info">
+                            <h4>Light Lunch Package</h4>
+                            <p>Perfect for corporate meetings and casual gatherings.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Package 2 -->
+                <div class="col-12 col-md-4">
+                    <div class="card-pacote card-pacote-clicavel" role="button" tabindex="0"
+                         data-bs-toggle="modal" data-bs-target="#pacoteArtisanModal">
+                        <div class="card-pacote-img">
+                            <img src="images/catering-canapes.jpg"
+                                 alt="Artisan Platter - seleção de aperitivos artesanais"
+                                 class="img-fluid" loading="lazy">
+                        </div>
+                        <div class="card-pacote-info">
+                            <h4>Artisan Platter</h4>
+                            <p>Curated selection of seasonal bites and handcrafted dips.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Package 3 -->
+                <div class="col-12 col-md-4">
+                    <div class="card-pacote card-pacote-clicavel" role="button" tabindex="0"
+                         data-bs-toggle="modal" data-bs-target="#pacoteFullModal">
+                        <div class="card-pacote-img">
+                            <img src="images/catering-burger-tower.jpg"
+                                 alt="Full Event Service - serviço completo para eventos"
+                                 class="img-fluid" loading="lazy">
+                        </div>
+                        <div class="card-pacote-info">
+                            <h4>Full Event Service</h4>
+                            <p>Complete dining experience with setup, service, and cleanup.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Past events gallery -->
+            <h3 class="subtitulo-secao">Past Events Gallery</h3>
+            <!-- Flex gallery: 3 photos per row, 2 rows -->
+            <div class="galeria-grid mb-5">
+                <img src="images/catering-buffet.jpg"
+                     alt="Foto de evento passado 1" class="rounded galeria-thumb"
+                     data-bs-toggle="modal" data-bs-target="#galeriaModal"
+                     role="button" tabindex="0" loading="lazy">
+                <img src="images/catering-sandwich.jpg"
+                     alt="Foto de evento passado 2" class="rounded galeria-thumb"
+                     data-bs-toggle="modal" data-bs-target="#galeriaModal"
+                     role="button" tabindex="0" loading="lazy">
+                <img src="images/catering-salad-bowls.jpg"
+                     alt="Foto de evento passado 3" class="rounded galeria-thumb"
+                     data-bs-toggle="modal" data-bs-target="#galeriaModal"
+                     role="button" tabindex="0" loading="lazy">
+                <img src="images/catering-canapes.jpg"
+                     alt="Foto de evento passado 4" class="rounded galeria-thumb"
+                     data-bs-toggle="modal" data-bs-target="#galeriaModal"
+                     role="button" tabindex="0" loading="lazy">
+                <img src="images/catering-burger-tower.jpg"
+                     alt="Foto de evento passado 5" class="rounded galeria-thumb"
+                     data-bs-toggle="modal" data-bs-target="#galeriaModal"
+                     role="button" tabindex="0" loading="lazy">
+                <img src="images/catering-chef.jpg"
+                     alt="Foto de evento passado 6" class="rounded galeria-thumb"
+                     data-bs-toggle="modal" data-bs-target="#galeriaModal"
+                     role="button" tabindex="0" loading="lazy">
+            </div>
+
+            <!-- Client reviews - Bootstrap Carousel -->
+            <h3 class="subtitulo-secao">Client Reviews</h3>
+            <!-- I add my own style to Bootstrap carousel here -->
+            <div id="reviewsCarousel" class="carousel slide mb-5" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-indicators reviews-indicators">
+                    <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                </div>
+                <div class="carousel-inner">
+                    <!-- Slide 1: 2 reviews side by side -->
+                    <div class="carousel-item active">
+                        <div class="review-slide-duo">
+                            <div class="card-review">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <div class="review-avatar" aria-hidden="true">J</div>
+                                    <div>
+                                        <strong>Jack A.</strong>
+                                        <div class="estrelas" aria-label="5 de 5 estrelas">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>"Amazing plant-based food for our corporate event. Everyone loved it!"</p>
+                            </div>
+                            <div class="card-review">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <div class="review-avatar" aria-hidden="true">J</div>
+                                    <div>
+                                        <strong>Jack R.</strong>
+                                        <div class="estrelas" aria-label="5 de 5 estrelas">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>"The catering team was professional and the food was absolutely delicious."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2: 2 reviews side by side -->
+                    <div class="carousel-item">
+                        <div class="review-slide-duo">
+                            <div class="card-review">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <div class="review-avatar" aria-hidden="true">S</div>
+                                    <div>
+                                        <strong>Sarah M.</strong>
+                                        <div class="estrelas" aria-label="5 de 5 estrelas">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>"Our wedding guests couldn't believe everything was plant-based. Truly outstanding!"</p>
+                            </div>
+                            <div class="card-review">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <div class="review-avatar" aria-hidden="true">D</div>
+                                    <div>
+                                        <strong>David L.</strong>
+                                        <div class="estrelas" aria-label="4 de 5 estrelas">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>"Beautiful presentation and incredible flavors. Will definitely book again for our next company retreat."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+    <!-- ========================================
+         Catering package modals
+
+         These 3 modals open when clicking a package card in the Catering section.
+         Each one shows the package details: image, description, what’s included, price and capacity.
+
+         They all have an "Inquire About This Package" button
+         that closes this modal and opens the Inquiry form modal.
+
+         I used Bootstrap modals for structure and my own styles for the layout inside.
+    ======================================== -->
+
+    <!-- Modal: Light Lunch Package -->
+    <div class="modal fade" id="pacoteLightModal" tabindex="-1" aria-labelledby="pacote-light-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-pacote-content">
+                <div class="modal-header modal-pacote-header">
+                    <h3 id="pacote-light-titulo" class="titulo-secao text-center w-100 mb-0">Light Lunch Package</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/catering-salad-bowls.jpg" alt="Light Lunch Package" class="w-100 rounded mb-3">
+                    <p class="mb-3">A fresh and simple selection perfect for corporate meetings, workshops, and casual team gatherings.</p>
+                    <h5 class="pacote-subtitulo">What's Included</h5>
+                    <ul class="pacote-lista">
+                        <li>Seasonal salad bar with 3 dressings</li>
+                        <li>Artisan bread &amp; plant-based butter</li>
+                        <li>Soup of the day</li>
+                        <li>Fresh fruit platter</li>
+                        <li>Infused water &amp; iced tea</li>
+                    </ul>
+                    <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+                        <div>
+                            <span class="pacote-label">Starting at</span>
+                            <span class="pacote-preco">$22/person</span>
+                        </div>
+                        <span class="pacote-capacidade">10–40 guests</span>
+                    </div>
+                    <button type="button" class="btn btn-cta-clay btn-lg w-100"
+                            data-bs-dismiss="modal"
+                            data-bs-toggle="modal" data-bs-target="#inquiryModal">
+                        Inquire About This Package
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Artisan Platter -->
+    <div class="modal fade" id="pacoteArtisanModal" tabindex="-1" aria-labelledby="pacote-artisan-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-pacote-content">
+                <div class="modal-header modal-pacote-header">
+                    <h3 id="pacote-artisan-titulo" class="titulo-secao text-center w-100 mb-0">Artisan Platter</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/catering-canapes.jpg" alt="Artisan Platter" class="w-100 rounded mb-3">
+                    <p class="mb-3">A curated spread of seasonal bites and handcrafted dips, ideal for cocktail hours and receptions.</p>
+                    <h5 class="pacote-subtitulo">What's Included</h5>
+                    <ul class="pacote-lista">
+                        <li>Hummus trio with crudités</li>
+                        <li>Bruschetta with seasonal toppings</li>
+                        <li>Stuffed mushrooms</li>
+                        <li>Cashew cheese board with crackers</li>
+                        <li>Mini energy bites &amp; dessert cups</li>
+                    </ul>
+                    <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+                        <div>
+                            <span class="pacote-label">Starting at</span>
+                            <span class="pacote-preco">$30/person</span>
+                        </div>
+                        <span class="pacote-capacidade">15–50 guests</span>
+                    </div>
+                    <button type="button" class="btn btn-cta-clay btn-lg w-100"
+                            data-bs-dismiss="modal"
+                            data-bs-toggle="modal" data-bs-target="#inquiryModal">
+                        Inquire About This Package
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Full Event Service -->
+    <div class="modal fade" id="pacoteFullModal" tabindex="-1" aria-labelledby="pacote-full-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-pacote-content">
+                <div class="modal-header modal-pacote-header">
+                    <h3 id="pacote-full-titulo" class="titulo-secao text-center w-100 mb-0">Full Event Service</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="images/catering-burger-tower.jpg" alt="Full Event Service" class="w-100 rounded mb-3">
+                    <p class="mb-3">A complete fine dining experience with dedicated staff, setup, multi-course service, and full cleanup.</p>
+                    <h5 class="pacote-subtitulo">What's Included</h5>
+                    <ul class="pacote-lista">
+                        <li>3-course plated dinner</li>
+                        <li>Welcome drinks &amp; canapés</li>
+                        <li>Dedicated service staff</li>
+                        <li>Table setup &amp; decoration</li>
+                        <li>Full cleanup after event</li>
+                        <li>Custom menu consultation</li>
+                    </ul>
+                    <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+                        <div>
+                            <span class="pacote-label">Starting at</span>
+                            <span class="pacote-preco">$65/person</span>
+                        </div>
+                        <span class="pacote-capacidade">20–60 guests</span>
+                    </div>
+                    <button type="button" class="btn btn-cta-clay btn-lg w-100"
+                            data-bs-dismiss="modal"
+                            data-bs-toggle="modal" data-bs-target="#inquiryModal">
+                        Inquire About This Package
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================
+         ORDER MODAL
+         - Opens when clicking a menu item
+         - Shows selected item + form
+    ======================================== -->
+    <div class="modal fade" id="pedidoModal" tabindex="-1" aria-labelledby="pedido-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content modal-pedido-content">
+                <div class="modal-header modal-pedido-header">
+                    <h3 id="pedido-titulo" class="titulo-secao text-center w-100 mb-0">Confirmation Order</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Top: client info + order summary -->
+                    <div class="pedido-topo">
+                        <div class="pedido-campos">
+                            <div class="pedido-campo">
+                                <label for="pedido-nome">Client:</label>
+                                <input type="text" class="form-control" id="pedido-nome" name="client" required>
+                            </div>
+                            <div class="pedido-campo">
+                                <label for="pedido-phone">Phone:</label>
+                                <input type="tel" class="form-control" id="pedido-phone" name="phone" required>
+                            </div>
+                            <div class="pedido-campo">
+                                <label for="pedido-address">Address:</label>
+                                <input type="text" class="form-control" id="pedido-address" name="address" required>
+                            </div>
+                            <div class="pedido-campo">
+                                <label for="pedido-detalhes">Details:</label>
+                                <input type="text" class="form-control" id="pedido-detalhes" name="details" placeholder="Any special requests...">
+                            </div>
+                        </div>
+                        <!-- Static totals (decorative, no JS calculation) -->
+                        <div class="pedido-totais">
+                            <div class="pedido-total-principal">
+                                <span class="pedido-total-label">Total:</span>
+                                <span class="pedido-total-valor">$54</span>
+                            </div>
+                            <div class="pedido-total-detalhe">
+                                <span>Tax:</span>
+                                <span>$5</span>
+                            </div>
+                            <div class="pedido-total-detalhe">
+                                <span>Delivery fee:</span>
+                                <span>$10</span>
+                            </div>
+                            <div class="pedido-total-detalhe">
+                                <span>Subtotal:</span>
+                                <span>$39</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-3" style="border-color: rgba(79,95,85,0.12);">
+
+                    <!-- Cart item list -->
+                    <!-- Static example items (no JS) -->
+                    <div class="pedido-itens-lista" id="pedido-itens-lista">
+                        <div class="pedido-item-card">
+                            <img src="images/featured-bowl.jpg" alt="Signature Bowl">
+                            <div class="pedido-item-info">
+                                <h4>Signature Bowl</h4>
+                                <p>Herbed grains, fresh vegetables, falafel, and a creamy tahini-style sauce.</p>
+                            </div>
+                            <span class="pedido-item-preco">$18</span>
+                        </div>
+                        <div class="pedido-item-card">
+                            <img src="images/menu-stir-fry.jpg" alt="Forest Mushroom Risotto">
+                            <div class="pedido-item-info">
+                                <h4>Forest Mushroom Risotto</h4>
+                                <p>Creamy arborio rice with roasted mushrooms, herbs, and a rich, earthy finish.</p>
+                            </div>
+                            <span class="pedido-item-preco">$21</span>
+                        </div>
+                    </div>
+
+                    <hr class="my-3" style="border-color: rgba(79,95,85,0.12);">
+
+                    <!-- Menu inside the modal: tabs + cards -->
+                    <div class="pedido-menu-section">
+                        <h5 class="pedido-menu-titulo">Add items</h5>
+                        <ul class="nav pedido-menu-tabs mb-3" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="pedido-tab-btn active" data-bs-toggle="tab" data-bs-target="#pm-crafts" type="button" role="tab" aria-selected="true">Crafts</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="pedido-tab-btn" data-bs-toggle="tab" data-bs-target="#pm-salads" type="button" role="tab" aria-selected="false">Salads</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="pedido-tab-btn" data-bs-toggle="tab" data-bs-target="#pm-entrees" type="button" role="tab" aria-selected="false">Entrées</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="pedido-tab-btn" data-bs-toggle="tab" data-bs-target="#pm-drinks" type="button" role="tab" aria-selected="false">Drinks</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="pedido-tab-btn" data-bs-toggle="tab" data-bs-target="#pm-desserts" type="button" role="tab" aria-selected="false">Desserts</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content pedido-menu-grid-wrap">
+                            <!-- Crafts -->
+                            <div class="tab-pane fade show active" id="pm-crafts" role="tabpanel">
+                                <div class="pedido-menu-grid">
+                                    <div class="pedido-menu-card" data-nome="Golden Air Lentil Bisque" data-preco="14">
+                                        <img src="images/menu-craft-bowl.jpg" alt="Golden Air Lentil Bisque" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Golden Air Lentil Bisque</h6><p class="preco">$14</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Garden Asparagus Risotto" data-preco="18">
+                                        <img src="images/menu-rolls.jpg" alt="Garden Asparagus Risotto" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Garden Asparagus Risotto</h6><p class="preco">$18</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Roasted Beet Tartare" data-preco="16">
+                                        <img src="images/menu-bowl-dark.jpg" alt="Roasted Beet Tartare" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Roasted Beet Tartare</h6><p class="preco">$16</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Truffle Asparagus" data-preco="19">
+                                        <img src="images/menu-cutlet.jpg" alt="Truffle Asparagus" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Truffle Asparagus</h6><p class="preco">$19</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Smoked Carrot Lox" data-preco="15">
+                                        <img src="images/menu-sesame-tower.jpg" alt="Smoked Carrot Lox" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Smoked Carrot Lox</h6><p class="preco">$15</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Forest Mushroom Risotto" data-preco="21">
+                                        <img src="images/menu-stir-fry.jpg" alt="Forest Mushroom Risotto" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Forest Mushroom Risotto</h6><p class="preco">$21</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Wild Garlic Soup" data-preco="13">
+                                        <img src="images/menu-craft-bowl.jpg" alt="Wild Garlic Soup" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Wild Garlic Soup</h6><p class="preco">$13</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Charred Corn Chowder" data-preco="15">
+                                        <img src="images/menu-wrap.jpg" alt="Charred Corn Chowder" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Charred Corn Chowder</h6><p class="preco">$15</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Artichoke Dip Plate" data-preco="14">
+                                        <img src="images/menu-grilled-platter.jpg" alt="Artichoke Dip Plate" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Artichoke Dip Plate</h6><p class="preco">$14</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Tempeh Lettuce Wraps" data-preco="16">
+                                        <img src="images/menu-rolls.jpg" alt="Tempeh Lettuce Wraps" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Tempeh Lettuce Wraps</h6><p class="preco">$16</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Zucchini Fritters" data-preco="13">
+                                        <img src="images/menu-cutlet.jpg" alt="Zucchini Fritters" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Zucchini Fritters</h6><p class="preco">$13</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Stuffed Mushroom Caps" data-preco="17">
+                                        <img src="images/menu-bowl-dark.jpg" alt="Stuffed Mushroom Caps" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Stuffed Mushroom Caps</h6><p class="preco">$17</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Salads -->
+                            <div class="tab-pane fade" id="pm-salads" role="tabpanel">
+                                <div class="pedido-menu-grid">
+                                    <div class="pedido-menu-card" data-nome="Kale Caesar" data-preco="14">
+                                        <img src="images/menu-salad-colorful.jpg" alt="Kale Caesar" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Kale Caesar</h6><p class="preco">$14</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Harvest Grain Salad" data-preco="16">
+                                        <img src="images/featured-salad.jpg" alt="Harvest Grain Salad" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Harvest Grain Salad</h6><p class="preco">$16</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Rainbow Buddha Bowl" data-preco="18">
+                                        <img src="images/menu-craft-bowl.jpg" alt="Rainbow Buddha Bowl" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Rainbow Buddha Bowl</h6><p class="preco">$18</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Mediterranean Quinoa" data-preco="16">
+                                        <img src="images/menu-salad-colorful.jpg" alt="Mediterranean Quinoa" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Mediterranean Quinoa</h6><p class="preco">$16</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Avocado Citrus Salad" data-preco="15">
+                                        <img src="images/featured-salad.jpg" alt="Avocado Citrus Salad" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Avocado Citrus Salad</h6><p class="preco">$15</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Roasted Beet &amp; Walnut" data-preco="17">
+                                        <img src="images/menu-bowl-dark.jpg" alt="Roasted Beet &amp; Walnut" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Roasted Beet &amp; Walnut</h6><p class="preco">$17</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Thai Mango Slaw" data-preco="14">
+                                        <img src="images/menu-salad-colorful.jpg" alt="Thai Mango Slaw" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Thai Mango Slaw</h6><p class="preco">$14</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Grilled Peach Arugula" data-preco="16">
+                                        <img src="images/featured-salad.jpg" alt="Grilled Peach Arugula" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Grilled Peach Arugula</h6><p class="preco">$16</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Warm Lentil Salad" data-preco="15">
+                                        <img src="images/menu-craft-bowl.jpg" alt="Warm Lentil Salad" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Warm Lentil Salad</h6><p class="preco">$15</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Shaved Fennel Citrus" data-preco="14">
+                                        <img src="images/menu-salad-colorful.jpg" alt="Shaved Fennel Citrus" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Shaved Fennel Citrus</h6><p class="preco">$14</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Edamame Crunch Bowl" data-preco="16">
+                                        <img src="images/featured-salad.jpg" alt="Edamame Crunch Bowl" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Edamame Crunch Bowl</h6><p class="preco">$16</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Charred Broccoli Caesar" data-preco="15">
+                                        <img src="images/menu-salad-colorful.jpg" alt="Charred Broccoli Caesar" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Charred Broccoli Caesar</h6><p class="preco">$15</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Entrees -->
+                            <div class="tab-pane fade" id="pm-entrees" role="tabpanel">
+                                <div class="pedido-menu-grid">
+                                    <div class="pedido-menu-card" data-nome="Harvest Power Bowl" data-preco="32">
+                                        <img src="images/featured-harvest.jpg" alt="Harvest Power Bowl" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Harvest Power Bowl</h6><p class="preco">$32</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Quinoa Stuffed Peppers" data-preco="24">
+                                        <img src="images/menu-grilled-platter.jpg" alt="Quinoa Stuffed Peppers" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Quinoa Stuffed Peppers</h6><p class="preco">$24</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Cauliflower Steak" data-preco="28">
+                                        <img src="images/menu-cutlet.jpg" alt="Cauliflower Steak" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Cauliflower Steak</h6><p class="preco">$28</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Eggplant Parmigiana" data-preco="26">
+                                        <img src="images/menu-stir-fry.jpg" alt="Eggplant Parmigiana" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Eggplant Parmigiana</h6><p class="preco">$26</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Black Bean Tacos" data-preco="22">
+                                        <img src="images/menu-wrap.jpg" alt="Black Bean Tacos" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Black Bean Tacos</h6><p class="preco">$22</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Pad Thai Noodles" data-preco="24">
+                                        <img src="images/menu-stir-fry.jpg" alt="Pad Thai Noodles" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Pad Thai Noodles</h6><p class="preco">$24</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Shepherd's Pie" data-preco="28">
+                                        <img src="images/menu-grilled-platter.jpg" alt="Shepherd's Pie" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Shepherd's Pie</h6><p class="preco">$28</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Grilled Portobello Steak" data-preco="30">
+                                        <img src="images/menu-cutlet.jpg" alt="Grilled Portobello Steak" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Grilled Portobello Steak</h6><p class="preco">$30</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Coconut Curry Bowl" data-preco="26">
+                                        <img src="images/menu-craft-bowl.jpg" alt="Coconut Curry Bowl" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Coconut Curry Bowl</h6><p class="preco">$26</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Wild Mushroom Pasta" data-preco="27">
+                                        <img src="images/menu-bowl-dark.jpg" alt="Wild Mushroom Pasta" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Wild Mushroom Pasta</h6><p class="preco">$27</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Jackfruit BBQ Sandwich" data-preco="23">
+                                        <img src="images/menu-wrap.jpg" alt="Jackfruit BBQ Sandwich" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Jackfruit BBQ Sandwich</h6><p class="preco">$23</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Teriyaki Tempeh Bowl" data-preco="25">
+                                        <img src="images/menu-stir-fry.jpg" alt="Teriyaki Tempeh Bowl" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Teriyaki Tempeh Bowl</h6><p class="preco">$25</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Drinks -->
+                            <div class="tab-pane fade" id="pm-drinks" role="tabpanel">
+                                <div class="pedido-menu-grid">
+                                    <div class="pedido-menu-card" data-nome="Green Garden Smoothie" data-preco="10">
+                                        <img src="images/drink-smoothie-trio.jpg" alt="Green Garden Smoothie" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Green Garden Smoothie</h6><p class="preco">$10</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Lavender Lemonade" data-preco="9">
+                                        <img src="images/drink-fresh-juice.jpg" alt="Lavender Lemonade" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Lavender Lemonade</h6><p class="preco">$9</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Turmeric Golden Latte" data-preco="8">
+                                        <img src="images/drink-frozen.jpg" alt="Turmeric Golden Latte" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Turmeric Golden Latte</h6><p class="preco">$8</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Berry Kombucha" data-preco="9">
+                                        <img src="images/drink-berry-smoothie.jpg" alt="Berry Kombucha" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Berry Kombucha</h6><p class="preco">$9</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Matcha Oat Latte" data-preco="8">
+                                        <img src="images/drink-cocktails.jpg" alt="Matcha Oat Latte" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Matcha Oat Latte</h6><p class="preco">$8</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Cold Brew Tonic" data-preco="10">
+                                        <img src="images/drink-frozen.jpg" alt="Cold Brew Tonic" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Cold Brew Tonic</h6><p class="preco">$10</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Hibiscus Iced Tea" data-preco="7">
+                                        <img src="images/drink-berry-smoothie.jpg" alt="Hibiscus Iced Tea" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Hibiscus Iced Tea</h6><p class="preco">$7</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Ginger Turmeric Shot" data-preco="5">
+                                        <img src="images/drink-fresh-juice.jpg" alt="Ginger Turmeric Shot" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Ginger Turmeric Shot</h6><p class="preco">$5</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Açaí Smoothie Bowl" data-preco="12">
+                                        <img src="images/drink-smoothie-trio.jpg" alt="Açaí Smoothie Bowl" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Açaí Smoothie Bowl</h6><p class="preco">$12</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Sparkling Elderflower" data-preco="8">
+                                        <img src="images/drink-cocktails.jpg" alt="Sparkling Elderflower" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Sparkling Elderflower</h6><p class="preco">$8</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Chai Oat Latte" data-preco="9">
+                                        <img src="images/drink-frozen.jpg" alt="Chai Oat Latte" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Chai Oat Latte</h6><p class="preco">$9</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Fresh Pressed Juice" data-preco="9">
+                                        <img src="images/drink-fresh-juice.jpg" alt="Fresh Pressed Juice" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Fresh Pressed Juice</h6><p class="preco">$9</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Desserts -->
+                            <div class="tab-pane fade" id="pm-desserts" role="tabpanel">
+                                <div class="pedido-menu-grid">
+                                    <div class="pedido-menu-card" data-nome="Dark Chocolate Avocado Mousse" data-preco="14">
+                                        <img src="images/dessert-berry-bars.jpg" alt="Dark Chocolate Avocado Mousse" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Dark Chocolate Avocado Mousse</h6><p class="preco">$14</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Coconut Panna Cotta" data-preco="13">
+                                        <img src="images/dessert-panna-cotta.jpg" alt="Coconut Panna Cotta" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Coconut Panna Cotta</h6><p class="preco">$13</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Mango Sorbet Trio" data-preco="12">
+                                        <img src="images/dessert-sorbet.jpg" alt="Mango Sorbet Trio" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Mango Sorbet Trio</h6><p class="preco">$12</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Cashew Cheesecake" data-preco="15">
+                                        <img src="images/dessert-cheesecake.jpg" alt="Cashew Cheesecake" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Cashew Cheesecake</h6><p class="preco">$15</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Pistachio Rose Cake" data-preco="14">
+                                        <img src="images/dessert-berry-bars.jpg" alt="Pistachio Rose Cake" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Pistachio Rose Cake</h6><p class="preco">$14</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Açaí Berry Bowl" data-preco="13">
+                                        <img src="images/dessert-parfait.jpg" alt="Açaí Berry Bowl" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Açaí Berry Bowl</h6><p class="preco">$13</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Tiramisu Cups" data-preco="14">
+                                        <img src="images/dessert-panna-cotta.jpg" alt="Tiramisu Cups" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Tiramisu Cups</h6><p class="preco">$14</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Lemon Tart" data-preco="12">
+                                        <img src="images/dessert-cheesecake.jpg" alt="Lemon Tart" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Lemon Tart</h6><p class="preco">$12</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Banana Nice Cream" data-preco="10">
+                                        <img src="images/dessert-sorbet.jpg" alt="Banana Nice Cream" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Banana Nice Cream</h6><p class="preco">$10</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Maple Pecan Brownie" data-preco="13">
+                                        <img src="images/dessert-berry-bars.jpg" alt="Maple Pecan Brownie" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Maple Pecan Brownie</h6><p class="preco">$13</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Chia Seed Pudding" data-preco="11">
+                                        <img src="images/dessert-chia-pudding.jpg" alt="Chia Seed Pudding" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Chia Seed Pudding</h6><p class="preco">$11</p></div>
+                                    </div>
+                                    <div class="pedido-menu-card" data-nome="Apple Crumble" data-preco="13">
+                                        <img src="images/dessert-parfait.jpg" alt="Apple Crumble" loading="lazy">
+                                        <div class="pedido-menu-card-info"><h6>Apple Crumble</h6><p class="preco">$13</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action button -->
+                    <div class="text-center mt-4">
+                        <!-- Closes the modal via Bootstrap data-bs-dismiss (no custom JS) -->
+                        <button type="button" class="btn btn-primary-custom btn-lg px-5" data-bs-dismiss="modal">
+                            PLACE ORDER
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================
+         INQUIRY MODAL (Catering)
+         - Larger Bootstrap modal for inquiry form
+    ======================================== -->
+    <div class="modal fade" id="inquiryModal" tabindex="-1" aria-labelledby="inquiry-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modal-inquiry-content">
+                <div class="modal-header modal-inquiry-header">
+                    <h3 id="inquiry-titulo" class="titulo-secao text-center w-100 mb-0">Inquiry Form</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="#" method="POST" novalidate>
+                        <div class="row g-3">
+                            <!-- Event date -->
+                            <div class="col-12 col-md-6">
+                                <label for="catering-data" class="form-label">Date</label>
+                                <input type="date" class="form-control" id="catering-data"
+                                       name="date" required>
+                            </div>
+                            <!-- Event type -->
+                            <div class="col-12 col-md-6">
+                                <label for="catering-tipo" class="form-label">Event Type</label>
+                                <select class="form-select" id="catering-tipo" name="event_type" required>
+                                    <option value="" disabled selected>Select type</option>
+                                    <option value="corporate">Corporate</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="birthday">Birthday</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <!-- Contact email -->
+                            <div class="col-12 col-md-6">
+                                <label for="catering-email" class="form-label">Email/Contact</label>
+                                <input type="email" class="form-control" id="catering-email"
+                                       name="email" placeholder="you@email.com" required>
+                            </div>
+                            <!-- Name -->
+                            <div class="col-12 col-md-6">
+                                <label for="catering-nome" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="catering-nome"
+                                       name="name" placeholder="Your name" required>
+                            </div>
+                            <!-- Message -->
+                            <div class="col-12">
+                                <label for="catering-msg" class="form-label">Message</label>
+                                <textarea class="form-control" id="catering-msg" name="message"
+                                          rows="4" placeholder="Tell us about your event..."></textarea>
+                            </div>
+                            <!-- Submit button -->
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-cta-clay btn-lg w-100">
+                                    Inquire Now
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================
+         Reservation modal
+
+         I used Bootstrap modal for structure and interaction.
+
+         The form layout uses Bootstrap grid and form classes.
+         Some styles like modal-reserva and card-pedido are custom.
+
+         The form is simple and does not have full validation yet,
+         but it works for basic input.
+    ======================================== -->
+    <div class="modal fade" id="reservaModal" tabindex="-1" aria-labelledby="reserva-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-reserva-content">
+                <div class="modal-header modal-reserva-header">
+                    <h2 id="reserva-titulo" class="titulo-secao text-center w-100 mb-0">Reserve a Table</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="card-pedido">
+                        <form action="#" method="POST" novalidate>
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label for="reserva-nome" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="reserva-nome"
+                                           name="name" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="reserva-phone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="reserva-phone"
+                                           name="phone" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="reserva-data" class="form-label">Date</label>
+                                    <input type="date" class="form-control" id="reserva-data"
+                                           name="date" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="reserva-guests" class="form-label">Guests</label>
+                                    <input type="number" class="form-control" id="reserva-guests"
+                                           name="guests" min="1" max="20" required>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-cta-clay btn-lg w-100">
+                                        Reserve Now
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================
+         Location section
+
+         I used Bootstrap grid to organize the layout.
+
+         On the left side there is a map (for now it's a placeholder iframe).
+         On the right side there are some customer reviews.
+
+         Some parts like the map container and review cards are custom styles.
+
+         The reviews are written manually and could be dynamic later.
+    ======================================== -->
+    <section id="localizacao" class="secao-localizacao" aria-labelledby="loc-titulo">
+        <div class="container">
+            <h2 id="loc-titulo" class="titulo-secao">Location</h2>
+
+            <div class="row g-4">
+                <div class="col-12 col-md-6">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2800.2!2d-75.69!3d45.42!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDXCsDI1JzEyLjAiTiA3NcKwNDEnMjQuMCJX!5e0!3m2!1sen!2sca!4v1"
+                            width="100%" height="300"
+                            style="border:0; border-radius: 12px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            title="Localização do Plant Pallet no mapa"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    <div class="endereco-info mt-3">
+                        <p class="mb-1"><i class="bi bi-geo-alt-fill me-2"></i><strong>371 Bank Street, Ottawa, ON K2P 1Y3</strong></p>
+                        <p class="mb-1"><i class="bi bi-clock me-2"></i>Mon–Sat 11 AM – 10 PM &middot; Sun 10 AM – 9 PM</p>
+                        <p class="mb-0"><i class="bi bi-telephone me-2"></i>(613) 555-0192</p>
+                    </div>
+                </div>
+
+                <!-- Restaurant reviews -->
+                <div class="col-12 col-md-6">
+                    <h3>Reviews</h3>
+                    <div class="card-review mb-3">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <strong>Vera L.</strong>
+                            <div class="estrelas" aria-label="5 de 5 estrelas">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                        <p>"Best plant-based restaurant in Ottawa. The ambiance is beautiful."</p>
+                    </div>
+                    <div class="card-review">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <strong>Jack A.</strong>
+                            <div class="estrelas" aria-label="4 de 5 estrelas">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star"></i>
+                            </div>
+                        </div>
+                        <p>"Great food and friendly staff. Will definitely come back!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- ========================================
+         Gallery modal
+
+         I used a Bootstrap modal with a carousel inside.
+
+         The carousel shows images from past events and opens when clicking a photo.
+         Navigation (arrows and indicators) is handled by Bootstrap.
+
+         Images are added manually and could be dynamic later.
+
+         Some styles like modal-galeria are custom.
+    ======================================== -->
+
+    <div class="modal fade" id="galeriaModal" tabindex="-1" aria-labelledby="galeria-titulo" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modal-galeria-content">
+                <div class="modal-header modal-galeria-header">
+                    <h5 id="galeria-titulo" class="mb-0">Past Events Gallery</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="galeriaCarousel" class="carousel slide" data-bs-ride="false">
+                        <!-- Indicators -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#galeriaCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Foto 1"></button>
+                            <button type="button" data-bs-target="#galeriaCarousel" data-bs-slide-to="1" aria-label="Foto 2"></button>
+                            <button type="button" data-bs-target="#galeriaCarousel" data-bs-slide-to="2" aria-label="Foto 3"></button>
+                            <button type="button" data-bs-target="#galeriaCarousel" data-bs-slide-to="3" aria-label="Foto 4"></button>
+                            <button type="button" data-bs-target="#galeriaCarousel" data-bs-slide-to="4" aria-label="Foto 5"></button>
+                            <button type="button" data-bs-target="#galeriaCarousel" data-bs-slide-to="5" aria-label="Foto 6"></button>
+                        </div>
+
+                        <!-- Slides -->
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="images/catering-buffet.jpg"
+                                     class="d-block w-100" alt="Foto de evento passado 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/catering-sandwich.jpg"
+                                     class="d-block w-100" alt="Foto de evento passado 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/catering-salad-bowls.jpg"
+                                     class="d-block w-100" alt="Foto de evento passado 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/catering-canapes.jpg"
+                                     class="d-block w-100" alt="Foto de evento passado 4">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/catering-burger-tower.jpg"
+                                     class="d-block w-100" alt="Foto de evento passado 5">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="images/catering-chef.jpg"
+                                     class="d-block w-100" alt="Foto de evento passado 6">
+                            </div>
+                        </div>
+
+                        <!-- Navigation arrows -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#galeriaCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#galeriaCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Próximo</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================================
+         FOOTER
+         - Social links
+         - Copyright
+    ======================================== -->
+    <footer class="rodape" role="contentinfo"> <!-- I add my own style here -->
+        <div class="container text-center">
+            <!-- Social media links -->
+            <div class="d-flex justify-content-center gap-4 mb-3">
+                <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="link-social" aria-label="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+                <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="link-social" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="https://www.x.com" target="_blank" rel="noopener noreferrer" class="link-social" aria-label="Twitter">
+                    <i class="bi bi-twitter-x"></i>
+                </a>
+            </div>
+            <p class="mb-0">&copy; 2026 Plant Pallet. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- ========================================
+         BOOTSTRAP JS
+    ======================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+</body>
+</html>
